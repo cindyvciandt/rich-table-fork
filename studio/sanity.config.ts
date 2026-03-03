@@ -1,48 +1,25 @@
 import {visionTool} from '@sanity/vision'
-import {defineArrayMember, defineConfig, defineField, defineType} from 'sanity'
+import {defineConfig} from 'sanity'
+import schemas from './schemas'
 import {richTablePlugin} from 'sanity-plugin-rich-table'
 import {structureTool} from 'sanity/structure'
+import wwwPortableText from './schemas/objects/wwwPortableText'
 
 export default defineConfig({
   name: 'default',
   title: 'Sanity Dev Studio',
 
-  projectId: 'xonzamf8',
+  projectId: 'w4ybqxx0',
   dataset: 'production',
 
-  plugins: [structureTool(), visionTool(), richTablePlugin({})],
+  plugins: [
+    structureTool(),
+    visionTool(),
+    // pass the registered wwwPortableText array schema to the plugin
+    richTablePlugin({cellContentSchema: wwwPortableText as any}),
+  ],
 
   schema: {
-    types: [
-      defineType({
-        type: 'document',
-        name: 'myRichTableDocument',
-        title: 'My Rich Table Document',
-        fields: [
-          defineField({
-            name: 'title',
-            title: 'Title',
-            type: 'string',
-          }),
-          defineField({
-            name: 'myRichTable',
-            title: 'My Rich Table',
-            type: 'richTable',
-          }),
-          defineField({
-            name: 'portableText',
-            type: 'array',
-            of: [
-              defineArrayMember({type: 'block'}),
-              defineArrayMember({
-                name: 'richTableBlock',
-                title: 'Rich Table Block',
-                type: 'richTableBlock',
-              }),
-            ],
-          }),
-        ],
-      }),
-    ],
+    types: [...schemas],
   },
 })

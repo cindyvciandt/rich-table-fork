@@ -3,7 +3,7 @@ import tsconfigPaths from 'vite-tsconfig-paths'
 
 export default defineCliConfig({
   api: {
-    projectId: 'xonzamf8',
+    projectId: 'w4ybqxx0',
     dataset: 'production',
   },
   vite: {
