@@ -1,6 +1,21 @@
-import { AiOutlineFontColors, AiOutlineLink } from 'react-icons/ai'
-import { CgNotes } from 'react-icons/cg'
-import { Color, h1Render, h2Render, h3Render, h4Render, h5Render, h6Render, paragraphLargeRender, paragraphMediumRender, paragraphSmallRender, subheadlineLargeRender, subheadlineMediumRender, subheadlineSmallRender, superscriptRender } from './headings'
+import {AiOutlineFontColors, AiOutlineLink} from 'react-icons/ai'
+import {CgNotes} from 'react-icons/cg'
+import {
+  Color,
+  h1Render,
+  h2Render,
+  h3Render,
+  h4Render,
+  h5Render,
+  h6Render,
+  paragraphLargeRender,
+  paragraphMediumRender,
+  paragraphSmallRender,
+  subheadlineLargeRender,
+  subheadlineMediumRender,
+  subheadlineSmallRender,
+  superscriptRender,
+} from './headings'
 
 // --- Internal Support (from across the CMS) ---
 
@@ -32,7 +47,7 @@ export const colors: Record<string, string> = {
   accentGold: '#c59c6e',
   coral: '#ec5770',
   cobaltDark: '#1f30ca',
-  redDarkest: '#B30911'
+  redDarkest: '#B30911',
 }
 
 const modalTrigger = {
@@ -40,10 +55,10 @@ const modalTrigger = {
   title: 'Modal trigger',
   description: 'Optional: select a modal to open when CTA is clicked',
   type: 'reference',
-  to: [{ type: 'contentModal' }],
+  to: [{type: 'contentModal'}],
   options: {
     filter: 'lang == $lang',
-    filterParams: { lang: 'en-us' },
+    filterParams: {lang: 'en-us'},
   },
 }
 
@@ -85,12 +100,12 @@ const buttonType = {
   title: 'Button type',
   name: 'buttonType',
   type: 'string',
-  hidden: ({ parent }: any) => parent?.isButton !== true,
+  hidden: ({parent}: any) => parent?.isButton !== true,
   options: {
     list: [
-      { title: 'Primary', value: 'primary' },
-      { title: 'Secondary', value: 'secondary' },
-      { title: 'Tertiary', value: 'tertiary' },
+      {title: 'Primary', value: 'primary'},
+      {title: 'Secondary', value: 'secondary'},
+      {title: 'Tertiary', value: 'tertiary'},
     ],
     disableLocalization: true,
   },
@@ -100,11 +115,11 @@ const buttonColor = {
   title: 'Button color',
   name: 'buttonColor',
   type: 'string',
-  hidden: ({ parent }: any) => parent?.isButton !== true,
+  hidden: ({parent}: any) => parent?.isButton !== true,
   options: {
     list: [
-      { title: 'Dark', value: 'main' },
-      { title: 'Light', value: 'base' },
+      {title: 'Dark', value: 'main'},
+      {title: 'Light', value: 'base'},
     ],
     disableLocalization: true,
   },
@@ -114,7 +129,7 @@ const ctaColor = {
   title: 'CTA color',
   name: 'ctaColor',
   type: 'string',
-  hidden: ({ parent }: any) => parent?.isButton === true,
+  hidden: ({parent}: any) => parent?.isButton === true,
   options: {
     list: [
       ...Object.keys(colors).map((color) => ({
@@ -130,7 +145,7 @@ const customColor = {
   name: 'customColor',
   title: 'Custom Color',
   type: 'string',
-  hidden: ({ parent }: any) => parent?.isButton !== true,
+  hidden: ({parent}: any) => parent?.isButton !== true,
 }
 
 const circleAccentColor = {
@@ -143,46 +158,46 @@ const circleAccentColor = {
         title: color,
         value: colors[color],
       })),
-      { title: 'Custom', value: '#d8d8d8' }
-    ]
+      {title: 'Custom', value: '#d8d8d8'},
+    ],
   },
-  hidden: ({ parent }: any) => parent.showArrow !== true,
+  hidden: ({parent}: any) => parent.showArrow !== true,
 }
 
 // --- Composed Objects ---
 
 const headings = [
-  { title: 'H1', value: 'h1', component: h1Render },
-  { title: 'H2', value: 'h2', component: h2Render },
-  { title: 'H3', value: 'h3', component: h3Render },
-  { title: 'H4', value: 'h4', component: h4Render },
-  { title: 'H5', value: 'h5', component: h5Render },
-  { title: 'H6', value: 'h6', component: h6Render },
+  {title: 'H1', value: 'h1', component: h1Render},
+  {title: 'H2', value: 'h2', component: h2Render},
+  {title: 'H3', value: 'h3', component: h3Render},
+  {title: 'H4', value: 'h4', component: h4Render},
+  {title: 'H5', value: 'h5', component: h5Render},
+  {title: 'H6', value: 'h6', component: h6Render},
 ]
 
 const seoHeadings = [
-  { title: 'SEO H1 - Styled H2', value: 'seoh2', component: h2Render },
-  { title: 'SEO H1 - Styled H3', value: 'seoh3', component: h3Render },
-  { title: 'SEO H1 - Styled H4', value: 'seoh4', component: h4Render },
-  { title: 'SEO H1 - Styled H5', value: 'seoh5', component: h5Render },
-  { title: 'SEO H1 - Styled H6', value: 'seoh6', component: h6Render },
-  { title: 'SEO H2 - Styled H1', value: 'seoh21', component: h1Render },
-  { title: 'SEO H2 - Styled H3', value: 'seoh23', component: h3Render },
-  { title: 'SEO H2 - Styled H4', value: 'seoh24', component: h4Render },
-  { title: 'SEO H2 - Styled H5', value: 'seoh25', component: h5Render },
-  { title: 'SEO H2 - Styled H6', value: 'seoh26', component: h6Render },
+  {title: 'SEO H1 - Styled H2', value: 'seoh2', component: h2Render},
+  {title: 'SEO H1 - Styled H3', value: 'seoh3', component: h3Render},
+  {title: 'SEO H1 - Styled H4', value: 'seoh4', component: h4Render},
+  {title: 'SEO H1 - Styled H5', value: 'seoh5', component: h5Render},
+  {title: 'SEO H1 - Styled H6', value: 'seoh6', component: h6Render},
+  {title: 'SEO H2 - Styled H1', value: 'seoh21', component: h1Render},
+  {title: 'SEO H2 - Styled H3', value: 'seoh23', component: h3Render},
+  {title: 'SEO H2 - Styled H4', value: 'seoh24', component: h4Render},
+  {title: 'SEO H2 - Styled H5', value: 'seoh25', component: h5Render},
+  {title: 'SEO H2 - Styled H6', value: 'seoh26', component: h6Render},
 ]
 
 const paragraphs = [
-  { title: 'ParagraphLarge', value: 'paragraphLarge', component: paragraphLargeRender },
-  { title: 'ParagraphMedium', value: 'paragraphMedium', component: paragraphMediumRender },
-  { title: 'ParagraphSmall', value: 'paragraphSmall', component: paragraphSmallRender },
+  {title: 'ParagraphLarge', value: 'paragraphLarge', component: paragraphLargeRender},
+  {title: 'ParagraphMedium', value: 'paragraphMedium', component: paragraphMediumRender},
+  {title: 'ParagraphSmall', value: 'paragraphSmall', component: paragraphSmallRender},
 ]
 
 const subheadlines = [
-  { title: 'SubheadlineLarge', value: 'subheadlineLarge', component: subheadlineLargeRender },
-  { title: 'SubheadlineMedium', value: 'subheadlineMedium', component: subheadlineMediumRender },
-  { title: 'SubheadlineSmall', value: 'subheadlineSmall', component: subheadlineSmallRender },
+  {title: 'SubheadlineLarge', value: 'subheadlineLarge', component: subheadlineLargeRender},
+  {title: 'SubheadlineMedium', value: 'subheadlineMedium', component: subheadlineMediumRender},
+  {title: 'SubheadlineSmall', value: 'subheadlineSmall', component: subheadlineSmallRender},
 ]
 
 const superscript = [
@@ -191,7 +206,7 @@ const superscript = [
     value: 'sup',
     icon: () => 'x²',
     component: superscriptRender,
-  }
+  },
 ]
 
 const colorAnnotation = {
@@ -233,7 +248,7 @@ const ctaAnnotation = {
     ctaColor,
     buttonColor,
     circleAccentColor,
-    customColor
+    customColor,
   ],
 }
 
@@ -246,11 +261,11 @@ const footnoteAnnotation = {
       name: 'footnoteRef',
       title: 'Footnote',
       type: 'reference',
-      to: { type: 'footnote' },
+      to: {type: 'footnote'},
       validation: (Rule: any) => Rule.required(),
       options: {
         filter: 'lang == $lang',
-        filterParams: { lang: 'en-us' },
+        filterParams: {lang: 'en-us'},
       },
     },
   ],
@@ -258,12 +273,12 @@ const footnoteAnnotation = {
 }
 
 const portableTextBlocks = [
-  { type: 'mediaImage', title: 'Image' },
-  { type: 'sonosSvg', title: 'SVG' },
-  { type: 'valuePropBubble', title: 'Value Prop Bubble' },
-  { type: 'sonosVideo', title: 'Video' },
-  { type: 'assetDownload', title: 'Asset Download' },
-  { type: 'productGridList', name: 'productGridList', title: 'Product Grid List' },
+  {type: 'mediaImage', title: 'Image'},
+  {type: 'sonosSvg', title: 'SVG'},
+  {type: 'valuePropBubble', title: 'Value Prop Bubble'},
+  {type: 'sonosVideo', title: 'Video'},
+  {type: 'assetDownload', title: 'Asset Download'},
+  {type: 'productGridList', name: 'productGridList', title: 'Product Grid List'},
 ]
 
 // --- Main Schema ---
@@ -280,13 +295,13 @@ const portableText = {
         ...seoHeadings,
         ...subheadlines,
         ...paragraphs,
-        { title: 'Caption', value: 'caption' },
-        { title: 'Text Bubble', value: 'textBubble' },
+        {title: 'Caption', value: 'caption'},
+        {title: 'Text Bubble', value: 'textBubble'},
       ],
       marks: {
         decorators: [
-          { title: 'Bold', value: 'strong' },
-          { title: 'Italics', value: 'em' },
+          {title: 'Bold', value: 'strong'},
+          {title: 'Italics', value: 'em'},
           ...superscript,
         ],
         annotations: [ctaAnnotation, colorAnnotation],
